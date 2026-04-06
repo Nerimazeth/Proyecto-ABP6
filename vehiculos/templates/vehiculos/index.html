@@ -1,0 +1,37 @@
+{% extends 'vehiculos/base.html' %}
+
+{% block content %}
+<h2>Listado de Vehículos</h2>
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Motor</th>
+            <th>Precio</th>
+            <th>Condición de Precio</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for vehiculo in vehiculos %}
+        <tr>
+            <td>{{ vehiculo.marca }}</td>
+            <td>{{ vehiculo.modelo }}</td>
+            <td>{{ vehiculo.motor }}</td>
+            <td>${{ vehiculo.precio }}</td>
+            <td>
+                {% if vehiculo.precio < 10000 %}
+                    <span class="badge bg-success">Económico</span>
+                {% else %}
+                    <span class="badge bg-danger">Premium</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No hay vehículos registrados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
